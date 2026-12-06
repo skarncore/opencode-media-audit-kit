@@ -1,0 +1,67 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "default_agent": "audit-orchestrator",
+  "subagent_depth": 1,
+  "permissions": [
+    { "action": "*", "resource": "*", "effect": "deny" },
+    { "action": "read", "resource": "*", "effect": "allow" },
+    { "action": "glob", "resource": "*", "effect": "allow" },
+    { "action": "grep", "resource": "*", "effect": "allow" },
+    { "action": "list", "resource": "*", "effect": "allow" },
+    { "action": "aiplat_*", "resource": "*", "effect": "allow" },
+    { "action": "playwright_*", "resource": "*", "effect": "allow" },
+    { "action": "edit", "resource": "opencode.json", "effect": "allow" },
+    { "action": "edit", "resource": ".opencode/agents/*", "effect": "allow" },
+    { "action": "edit", "resource": "START-AUDIT-PROMPT.md", "effect": "allow" },
+    { "action": "external_directory", "resource": "/path/to/target-project/*", "effect": "allow" },
+    { "action": "shell", "resource": "cd backend", "effect": "allow" },
+    { "action": "shell", "resource": "cd frontend", "effect": "allow" },
+    { "action": "shell", "resource": "../.venv/bin/python -m pytest *", "effect": "allow" },
+    { "action": "shell", "resource": "npm test *", "effect": "allow" },
+    { "action": "shell", "resource": "npm run build *", "effect": "allow" },
+    { "action": "shell", "resource": "npx tsc --noEmit *", "effect": "allow" },
+    { "action": "shell", "resource": "npm ci *", "effect": "allow" },
+    { "action": "shell", "resource": "npx playwright install *", "effect": "allow" }
+  ],
+  "mcp": {
+    "servers": {
+      "playwright": {
+        "type": "local",
+        "command": ["npx", "-y", "@playwright/mcp@latest"],
+        "enabled": true
+      }
+    }
+  },
+  "agents": {
+    "audit-orchestrator": {
+      "mode": "primary",
+      "permissions": [
+        { "action": "*", "resource": "*", "effect": "deny" },
+        { "action": "read", "resource": "*", "effect": "allow" },
+        { "action": "glob", "resource": "*", "effect": "allow" },
+        { "action": "grep", "resource": "*", "effect": "allow" },
+        { "action": "list", "resource": "*", "effect": "allow" },
+        { "action": "subagent", "resource": "*", "effect": "deny" },
+        { "action": "subagent", "resource": "architecture-auditor", "effect": "allow" },
+        { "action": "subagent", "resource": "functional-qa-auditor", "effect": "allow" },
+        { "action": "subagent", "resource": "business-logic-auditor", "effect": "allow" },
+        { "action": "subagent", "resource": "ui-ux-auditor", "effect": "allow" },
+        { "action": "subagent", "resource": "smart-tv-auditor", "effect": "allow" },
+        { "action": "subagent", "resource": "webview-auditor", "effect": "allow" },
+        { "action": "subagent", "resource": "resolution-4k-auditor", "effect": "allow" },
+        { "action": "subagent", "resource": "performance-auditor", "effect": "allow" },
+        { "action": "subagent", "resource": "security-auditor", "effect": "allow" },
+        { "action": "subagent", "resource": "integration-auditor", "effect": "allow" },
+        { "action": "aiplat_*", "resource": "*", "effect": "allow" },
+        { "action": "playwright_*", "resource": "*", "effect": "allow" },
+        { "action": "external_directory", "resource": "/path/to/target-project/*", "effect": "allow" },
+        { "action": "shell", "resource": "cd backend", "effect": "allow" },
+        { "action": "shell", "resource": "cd frontend", "effect": "allow" },
+        { "action": "shell", "resource": "../.venv/bin/python -m pytest *", "effect": "allow" },
+        { "action": "shell", "resource": "npm test *", "effect": "allow" },
+        { "action": "shell", "resource": "npm run build *", "effect": "allow" },
+        { "action": "shell", "resource": "npx tsc --noEmit *", "effect": "allow" }
+      ]
+    }
+  }
+}
