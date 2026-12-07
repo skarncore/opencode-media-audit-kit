@@ -2,6 +2,8 @@
 
 Комплект содержит главного координатора и 10 специализированных субагентов для аудита веб-приложения медиатеки, поиска и загрузок с прицелом на Smart TV / WebView / 4K.
 
+![Audit kit: one orchestrator and ten subagents](assets/overview.png)
+
 ## Состав
 - `opencode.json` — default agent, глубина субагентов и глобальный deny-by-default.
 - `.opencode/agents/audit-orchestrator.md` — главный агент.
